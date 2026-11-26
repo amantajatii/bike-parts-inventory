@@ -1,0 +1,17 @@
+{
+  "name": "bike-parts-inventory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "CRUD API for bicycle workshop inventory on EC2 and RDS MySQL",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "mysql2": "3.17.0"
+  }
+}
