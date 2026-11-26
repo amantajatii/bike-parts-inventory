@@ -12,6 +12,6 @@
   },
   "dependencies": {
     "express": "5.1.0",
-    "mysql2": "3.17.0"
+    "mysql2": "3.24.6"
   }
 }
