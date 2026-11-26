@@ -3,7 +3,6 @@
 Starter Week 12 untuk Track A. REST API berjalan di Amazon EC2 dan data disimpan di Amazon RDS for MySQL. Setiap baris di tabel `items` mewakili satu varian suku cadang. API menampilkan `stock_status: "needs_restock"` ketika `quantity <= minimum_stock`.
 
 - [Design brief dan diagram arsitektur](https://docs.google.com/document/d/11ljf0R_BvHFMGv99T6FbmWvjDPjCFnq1dJAj9VwFRJk/edit)
-- [Deployment EC2 + RDS dan bukti Week 12](docs/aws-deployment.md)
 
 ## Jalankan secara lokal
 
@@ -27,11 +26,20 @@ Butuh Node.js 22.9+ dan MySQL 8.0 atau 8.4 yang berjalan di komputer. Jalankan p
 3. Instal dependensi, lalu isi `DB_PASSWORD` di `.env` sebelum menjalankan API.
 
    ```sh
-   npm install
+   npm ci
    cp .env.example .env
    chmod 600 .env
    npm start
    ```
+
+## Deployment di AWS Academy Lab
+
+Pengujian menggunakan EC2 dan RDS MySQL yang disediakan lab. EC2 menjalankan REST API, sedangkan RDS menyimpan tabel `items` di database `bike_inventory`.
+
+1. Buka terminal EC2 melalui EC2 Instance Connect. Hubungkan klien MySQL ke endpoint RDS dengan TLS, lalu jalankan `SELECT 1 AS connection_ok;`.
+2. Buat database `bike_inventory`, impor `database/schema.sql` dan `database/demo.sql`, lalu siapkan akun aplikasi dengan izin CRUD pada database tersebut.
+3. Salin proyek ke EC2 dan gunakan Node.js 22.9+. Jalankan `npm ci`, lalu salin `.env.example` ke `.env`. Isi endpoint RDS, kredensial akun aplikasi, dan path sertifikat CA RDS pada `DB_SSL_CA`.
+4. Jalankan `npm start`. Dari terminal EC2 kedua, uji API dengan `curl -fsS http://127.0.0.1:8080/api/items`. Gunakan contoh CRUD di bawah untuk memverifikasi perubahan stok.
 
 ## Uji CRUD dan status restok
 
