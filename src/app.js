@@ -1,5 +1,6 @@
 'use strict';
 
+const { join } = require('node:path');
 const express = require('express');
 const { createItemsRepository, itemId, requiredText, validateItem, ValidationError } = require('./items');
 
@@ -7,6 +8,7 @@ function createApp(pool) {
   const app = express();
   const items = createItemsRepository(pool);
   app.disable('x-powered-by');
+  app.use(express.static(join(__dirname, '../public')));
   app.use(express.json({ limit: '16kb' }));
 
   app.get('/api/items', async (req, res) => {
